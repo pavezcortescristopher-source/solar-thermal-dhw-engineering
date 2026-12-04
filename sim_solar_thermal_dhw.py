@@ -383,5 +383,5 @@ ax2.grid(True, alpha=0.3)
 ax2.legend(loc="upper left", fontsize=8.5, ncol=2, framealpha=0.92)
 
 plt.tight_layout()
-plt.savefig("solar_thermal_dynamic_simulation.png", dpi=220)
-print("\nGrafico guardado en: solar_thermal_dynamic_simulation.png")
+plt.savefig("Grafico_Simulacion_Dinamica_SST.png", dpi=220)
+print("\nGrafico guardado en: Grafico_Simulacion_Dinamica_SST.png")
