@@ -33,13 +33,13 @@ Following a 5-member multidisciplinary university capstone (2024–2026), I perf
 
 ## Dynamic Thermal Simulation (Python Extension)
 
-The coursework only required steady-state monthly balances. As an individual technical extension, [`sim_solar_thermal_dhw.py`](./sim_solar_thermal_dhw.py) models the collector and stratified storage thermal response with real differential hysteresis (`TDIC-001`: ON at ΔT ≥ 8 °C, OFF at ΔT ≤ 2 °C) comparing peak summer (January) against winter (June).
+The coursework only required steady-state monthly balances. As an individual technical extension, [`sim_solar_thermal_dhw.py`](./sim_solar_thermal_dhw.py) implements a **two-node lumped dynamic thermal model** (solar collector array + well-mixed 6,000 L storage) integrated via Forward Euler (Δt = 30 s over 3 consecutive days to reach periodic steady-state) with real differential hysteresis (`TDIC-001`: ON at ΔT ≥ 8 °C, OFF at ΔT ≤ 2 °C, 5-min anti-short-cycling dwell timer, and 90 °C over-temperature cutoff), comparing peak summer (January) against winter (June).
 
 ![Dynamic Thermal Simulation — Solar Thermal DHW System](./Grafico_Simulacion_Dinamica_SST.png)
 
 ### How to Run the Simulation
 ```bash
-pip install numpy matplotlib
+pip install numpy pandas matplotlib
 python sim_solar_thermal_dhw.py
 ```
 
@@ -63,7 +63,7 @@ python sim_solar_thermal_dhw.py
 
 1. **Pump & Pipe Diameter Standardization:** Resolved three conflicting pump models across legacy drafts into a single verified selection (**Grundfos MAGNA1 32-120, DN 32**) covering the 10.81 m.c.a. design point.
 2. **Hydraulic & Bernoulli Verification:** Corrected base head loss (`7.941 + 0.372 = 8.313 m.c.a.`), factored head (`10.807 m.c.a.`), closed-loop suction/discharge pressures (`2.00 bar → 3.06 bar → 2.00 bar`), and hydraulic power (`66.67 W`).
-3. **Unified ISA 5.1 Tagging:** Consolidated three inconsistent tagging conventions across PFD, P&ID, and layout drawings into a single master nomenclature (`1xx` Primary, `2xx` Heat Exchange, `3xx` Secondary) and fixed the `TV-301` legend typo.
+3. **Unified ISA 5.1 Tagging:** Consolidated three inconsistent tagging conventions across PFD, P&ID, and layout drawings into a single master nomenclature (`1xx` Primary, `2xx` Heat Exchange, `3xx` Secondary), documenting the legacy `(TT)` legend typo on the P&ID drawing as `TV-301` in the reconciled tag table.
 4. **Carbon Footprint & Units Reconciliation:** Recalculated avoided emissions from the actual F-Chart yield (`201.91 GJ/yr`), correcting carbon payback to **0.54 years** and fixing annual water demand units to **2,108.16 m³/yr**.
 5. **Control Optimization:** Documented interlocking secondary pump `P-301` with `TDIC-001` to eliminate continuous nighttime operation and preserve thermal stratification.
 
